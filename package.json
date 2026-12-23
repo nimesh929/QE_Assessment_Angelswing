@@ -1,0 +1,13 @@
+{
+  "name": "emi-cypress-simple",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^15.21.2",
+    "exceljs": "4.4.0"
+  }
+}
