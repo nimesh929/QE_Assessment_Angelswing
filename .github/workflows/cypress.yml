@@ -1,0 +1,51 @@
+# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+
+
+name: Cypress EMI Calculator CI
+
+on:
+  push:
+    branches: [main, master]
+
+  pull_request:
+    branches: [main, master]
+
+  workflow_dispatch:
+
+jobs:
+  cypress:
+    runs-on: ubuntu-24.04
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # Step 2: Run Cypress tests
+      - name: Run Cypress Tests
+        uses: cypress-io/github-action@v7
+        with:
+          install-command: npm ci
+          browser: chrome
+          command: npx cypress run --browser chrome
+
+      # Step 3: Upload screenshots
+      - name: Upload Screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Step 4: Upload Excel reports
+      - name: Upload Excel Reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: emi-excel-reports
+          path: cypress/downloads/
+          if-no-files-found: ignore
+          retention-days: 7
