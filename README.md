@@ -1,89 +1,82 @@
-## Architecture of the EMI Calculator
-1. Main Architecture Components
-Component	Responsibility
-Frontend/UI---	Accepts loan details through sliders and input fields.
-Input Handling---	Captures loan amount, interest rate, and tenure.
-Calculation Engine---	Calculates EMI, total interest, and total repayment.
-Amortization Engine---	Generates monthly principal, interest, and outstanding balance.
-Visualization--- Displays repayment information through charts and tables.
-Excel Export---	Generates a downloadable Excel repayment report.
+# EMI Calculator – Cypress Automation
 
-2. How Data Flows Through the Application
-For example, when a user enters:
-- Loan amount: ₹50,00,000
-- Interest rate: 8.5%
-- Tenure: 15 years
-The application follows this flow:
-1. The user updates the loan parameters through sliders.
-2. The application captures the updated input values.
-3. The calculation engine calculates monthly EMI.
-4. The repayment engine generates monthly principal and interest breakdowns.
-5. The application aggregates repayment information year-wise.
-6. The results are displayed in the EMI summary, chart, and table.
-7. The Excel export functionality generates a downloadable repayment report.
+## 1. Project Overview
 
-## Steps to install and run the tests
-# Cypress Automation – Home Loan EMI Calculator
+| Field | Details |
+|---|---|
+| Project Name | EMI Calculator Automation |
+| Application | [EMI Calculator](https://emicalculator.net/) |
+| Automation Tool | Cypress |
+| Programming Language | JavaScript |
+| Testing Type | Functional, UI, Regression |
+| Test Framework | Mocha |
+| Assertion Library | Chai |
 
-This project contains Cypress automation tests for [EMI Calculator](https://emicalculator.net/), covering slider interactions, EMI calculation validation, chart/table consistency, and Excel export validation.
+## 2. Application Architecture
 
-## Prerequisites
+| Component | Description |
+|---|---|
+| User Interface | Provides input fields and sliders for loan amount, interest rate, and loan tenure. |
+| Input Handling | Captures user inputs and handles changes made through sliders and input fields. |
+| Calculation Engine | Calculates monthly EMI, total interest payable, and total payment. |
+| Data Processing | Generates principal and interest breakdowns and year-wise repayment details. |
+| Visualization Layer | Displays calculated results through charts and repayment tables. |
+| Export Functionality | Enables users to download repayment details in Excel format. |
 
-- Node.js and npm installed.
-- Google Chrome browser (for Chrome execution).
-
-## Installation
-
-Install project dependencies:
-
-```bash
-npm install
-```
-
-Verify Cypress installation:
-
-```bash
-npx cypress verify
-```
-
-## Execute Tests
-
-**1. Open Cypress Test Runner (GUI):**
-
-```bash
-npx cypress open
-```
-
-**2. Run tests in headless mode:**
-
-```bash
-npx cypress run
-```
-
-**3. Run tests in Chrome browser:**
-
-```bash
-npx cypress run --browser chrome
-```
-
-## Test Coverage
-
-- Update loan amount, interest rate, and tenure using sliders.
-- Validate displayed EMI against the independent EMI formula.
-- Verify yearly chart and table values.
-- Download Excel and validate exported repayment data.
+| Application Workflow |
+|---|
+| User Input |
+| ↓ |
+| Input Handling |
+| ↓ |
+| EMI Calculation |
+| ↓ |
+| Data Processing |
+| ↓ |
+| Charts and Repayment Tables |
+| ↓ |
+| Excel Export |
 
 
-## Regression Strategy
+## 3. Automated Test Scenarios
 
-Recommended regression suites
-Priority	      Test area	          Key regression checks
-P1 – Critical	  EMI Calculation	    Verify EMI using an independent formula; validate total interest and total payment.
-P1 – Critical	  Repayment Schedule	Validate monthly principal, interest, and outstanding balance.
-P1 – Critical	  Data Consistency	  Compare yearly chart, table, and Excel values.
-P2 – High	      Input Controls	    Test loan amount, interest rate, and tenure sliders, including boundary values.
-P2 – High	      Excel Export	      Verify successful download and correctness of exported loan details and repayment records.
-P3 – Medium	    UI & Compatibility	Check chart rendering, table display, responsiveness, and browser compatibility.
+| S.N. | Test Scenario | Description |
+|---|---|---|
+| 1 | Loan Amount Slider | Update loan amount using the slider and validate the updated value. |
+| 2 | Interest Rate Slider | Change interest rate and verify the calculated EMI. |
+| 3 | Loan Tenure Slider | Update loan tenure and validate the resulting EMI. |
+| 4 | EMI Calculation | Recalculate EMI using the mathematical formula and compare it with the application result. |
+| 5 | Chart Validation | Verify that chart values match the expected loan breakdown. |
+| 6 | Table Validation | Validate year-wise principal, interest, and outstanding balance values. |
+| 7 | Excel Download | Download the Excel report and validate the exported file. |
 
+## 4. Prerequisites
 
+| Requirement | Details |
+|---|---|
+| Node.js | LTS version recommended |
+| npm | Installed with Node.js |
+| Cypress | Installed as a project dependency |
+| Browser | Chrome or another Cypress-supported browser |
 
+## 5. Installation and Execution
+
+| Step | Command | Description |
+|---|---|---|
+| 1 | `git clone <repository-url>` | Clone the repository. |
+| 2 | `cd <project-folder>` | Navigate to the project directory. |
+| 3 | `npm install` | Install project dependencies. |
+| 4 | `npx cypress open` | Open Cypress Test Runner. |
+| 5 | `npx cypress run` | Execute tests in headless mode. |
+| 6 | `npx cypress run --browser chrome` | Execute tests using Chrome. |
+
+## 6. Regression Testing Strategy
+
+| Priority | Test Area | Regression Approach |
+|---|---|---|
+| High | EMI Calculation | Validate EMI after changes to loan amount, interest rate, and tenure. |
+| High | Slider Functionality | Verify minimum, maximum, and intermediate slider values. |
+| High | Chart and Table | Validate consistency between calculated values, charts, and tables. |
+| Medium | Excel Export | Verify downloaded report and exported financial values. |
+| Medium | UI Validation | Check input fields, labels, formatting, and displayed values. |
+| Medium | Boundary Testing | Test minimum, maximum, zero, and invalid input values where supported. |
